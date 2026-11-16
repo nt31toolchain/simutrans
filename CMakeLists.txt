@@ -178,7 +178,12 @@ if (WIN32)
 	target_link_libraries(simutrans PRIVATE ws2_32 winmm)
 
 	# Backup sound and music routines if the selected backend does not provide any routines
-	set(BACKUP_SOUND src/simutrans/sound/win32_sound_xa.cc)
+	if (SIMUTRANS_USE_XAUDIO2)
+		set(BACKUP_SOUND src/simutrans/sound/win32_sound_xa.cc)
+	else ()
+		# waveOut of winmm.dll, for systems before Windows 8
+		set(BACKUP_SOUND src/simutrans/sound/win32_sound.cc)
+	endif ()
 	set(BACKUP_MUSIC src/simutrans/music/w32_midi.cc)
 else ()
 	if (SIMUTRANS_BACKEND STREQUAL "sdl2")
@@ -310,7 +315,10 @@ elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 
 elseif (SIMUTRANS_BACKEND STREQUAL "gdi")
 	target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_w.cc ${BACKUP_SOUND} )
-	target_link_libraries(simutrans PRIVATE imm32 xaudio2_8)
+	target_link_libraries(simutrans PRIVATE imm32)
+	if (SIMUTRANS_USE_XAUDIO2)
+		target_link_libraries(simutrans PRIVATE xaudio2_8)
+	endif ()
 	target_compile_definitions(simutrans PRIVATE COLOUR_DEPTH=16)
 
 elseif (SIMUTRANS_BACKEND STREQUAL "none")

@@ -2442,7 +2442,7 @@ static void display_img_nc(scr_coord_val h, const scr_coord_val xp, const scr_co
 						runlen >>= 1;
 						uint32 *ld = reinterpret_cast<uint32 *>(p);
 						while (runlen--) {
-#if defined _MSC_VER // MSVC can read unaligned
+#if defined _MSC_VER && (defined _M_IX86 || defined _M_X64) // x86 can read unaligned
 							*ld++ = *(uint32 const *const)sp;
 #else
 							// little endian order, assumed by default

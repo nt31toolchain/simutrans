@@ -42,6 +42,7 @@ if (FluidSynth_FOUND AND NOT WIN32)
 	option(SIMUTRANS_USE_FLUIDSYNTH_MIDI "Enable FluidSynth for MIDI playback" ON)
 endif (FluidSynth_FOUND AND NOT WIN32)
 
+option(SIMUTRANS_USE_XAUDIO2 "Windows: sound through XAudio2 (Windows 8 and later), else through waveOut" ON)
 option(SIMUTRANS_USE_SDL3_MIXER "sdl3 backend only: play music in any format SDL3_mixer decodes, instead of the per-platform MIDI routine" OFF)
 
 if(Fontconfig_FOUND)
